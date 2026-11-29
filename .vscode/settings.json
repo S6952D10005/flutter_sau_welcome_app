@@ -1,0 +1,5 @@
+{
+  // กดเซฟ (Ctrl+S) แล้ว Hot Reload ให้อัตโนมัติ
+  "dart.flutterHotReloadOnSave": "all",
+  "editor.formatOnSave": true
+}
