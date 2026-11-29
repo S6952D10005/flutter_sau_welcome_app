@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_colors.dart';
+import 'login_ui.dart';
 
 /// หน้าแจ้งว่าเปลี่ยนรหัสผ่านสำเร็จ (Stateless)
 class PasswordChangeUi extends StatelessWidget {
@@ -46,8 +47,15 @@ class PasswordChangeUi extends StatelessWidget {
                   height: 56,
                   child: ElevatedButton(
                     onPressed: () {
-                      // TODO: เปลี่ยนเป็นไปหน้า LoginUi เมื่อสร้างหน้านั้นเสร็จ
-                      Navigator.popUntil(context, (route) => route.isFirst);
+                      // กลับไปหน้า Login และล้างหน้าระหว่างทาง
+                      // (Forgot / OTP / New Password) ออก เหลือ Home → Login
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginUi(),
+                        ),
+                        (route) => route.isFirst,
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.dark,

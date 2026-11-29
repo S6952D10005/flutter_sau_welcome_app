@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_colors.dart';
-import 'password_change_ui.dart';
+import '../constants/app_sizes.dart';
+import 'login_ui.dart';
 
 /// หน้าจอแรกของแอป (Stateless)
 class HomeUi extends StatelessWidget {
@@ -58,12 +59,11 @@ class HomeUi extends StatelessWidget {
                           height: 56,
                           child: ElevatedButton(
                             onPressed: () {
-                              // TODO: เปลี่ยนเป็น LoginUi เมื่อสร้างหน้านั้นเสร็จ
+                              // ไปหน้า Login
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) =>
-                                      const PasswordChangeUi(),
+                                  builder: (context) => const LoginUi(),
                                 ),
                               );
                             },
@@ -113,7 +113,10 @@ class HomeUi extends StatelessWidget {
                     ),
                     // เครดิตด้านล่าง
                     const Padding(
-                      padding: EdgeInsets.only(top: 24, bottom: 20),
+                      padding: EdgeInsets.only(
+                        top: 24,
+                        bottom: 20 + AppSizes.webBottomGap,
+                      ),
                       child: Column(
                         children: [
                           Text(

@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Terminal → Run Task... → "dev: Chrome (auto reload)"
+      "label": "dev: Chrome (auto reload)",
+      "type": "shell",
+      "command": "dart run tool/dev.dart",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "dev: Android Emulator (auto reload)",
+      "type": "shell",
+      "command": "dart run tool/dev.dart -d emulator",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
